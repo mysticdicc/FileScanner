@@ -68,6 +68,7 @@ namespace FileScanner
 
                 if (null != settings)
                 {
+                    ReportPathRoot = settings.ReportPath;
                     return settings;
                 }
                 else
@@ -1137,6 +1138,7 @@ namespace FileScanner
 
             var settingsContent = JsonConvert.SerializeObject(AppSettings);
             WriteToFile(settingsContent, SettingsPath);
+            LoadSettings();
         }
     }
 }
